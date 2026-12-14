@@ -36,19 +36,19 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') # get the secret key from the .env f
 
 # get the secret key from render if we aren't hosting the website locally
 if not SECRET_KEY:
-    SECRET_KEY = os.environ.get('RENDER_SECRET_KEY')
+    SECRET_KEY = os.environ.get('PYTHONANYWHERE_SECRET_KEY')
 
 # have to allow different websites when its posted online
 # Adds Render's external hostname if it exists, otherwise defaults to localhost
-RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+PYTHONANYWHERE_EXTERNAL_HOSTNAME = os.environ.get('PYTHONANYWHERE_EXTERNAL_HOSTNAME')
 
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
 ]
 
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+if PYTHONANYWHERE_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(PYTHONANYWHERE_EXTERNAL_HOSTNAME)
     DEBUG = False
 else:
     DEBUG = True
