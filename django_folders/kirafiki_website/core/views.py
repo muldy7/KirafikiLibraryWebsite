@@ -7,7 +7,9 @@ from django.urls import reverse_lazy, reverse
 from .forms import BugReportForm
 import os
 from dotenv import load_dotenv
-
+import git
+from django.http import HttpResponse
+from django.views.decorators.csrf import csrf_exempt
 
 # simple views for different parts of my core website like about and home
 # honestly in this app I could add a model for like version number and basic app stuff like that for future use
@@ -60,3 +62,16 @@ class SubmitABug(SuccessMessageMixin,LoginRequiredMixin, CreateView):
         
         # Call the parent class form_valid method to save the object and redirect
         return super().form_valid(form)
+
+@csrf_exempt
+def update_server(request):
+    """
+    This is a view to automatically detect if the GitHub repository has been changed and make the pull to 
+    PythonAnywhere
+    """
+    if request.method == "POST":
+        repo = git.Repo('/home/muldy07/KifrafikiLibraryWebsite')
+        origin = repo.remotes.origin
+        origin.pull()
+        return HttpResponse("Updated PythonAnywhere successfully", status=200)
+    return HttpResponse("Wrong event type", status=400)
