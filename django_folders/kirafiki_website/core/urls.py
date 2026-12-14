@@ -11,5 +11,5 @@ urlpatterns = [
     path("about/", views.about_view, name="about"),
     path("home/", views.home_view, name="home"),
     path("submit-a-bug/",views.SubmitABug.as_view(), name="submit-a-bug"),
-    path("update-pythonanywhere", views.update_server,name="update-server")
+    path("update-pythonanywhere/", views.update_server,name="update-server")
 ]
