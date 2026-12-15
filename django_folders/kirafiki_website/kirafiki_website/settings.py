@@ -184,7 +184,9 @@ STATICFILES_DIRS = [
     BASE_DIR / 'staticfiles',
 ]
 
-
+# have to increase the number of fields for the add content tool
+# can potentially change this later so it bundles it as a json
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
