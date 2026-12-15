@@ -148,6 +148,7 @@ def fetch_database_entry(response,word):
             "part_of_speech": dict_entry.part_of_speech,
             "construction": dict_entry.construction,
             "sentence": dict_entry.sentence,
+            "definition":dict_entry.swahili_definition,
             "translation_source": dict_entry.translation_source
         })
         
