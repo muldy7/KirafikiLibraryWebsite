@@ -10,7 +10,8 @@
     <title>{% block title %}The Kirafiki Library{% endblock %}</title>
     <!-- <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"> -->
-    <link rel="icon" type="image/png" href="{%static 'images/favicon.png'%}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png'%}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'favicon.ico' %}">
     <!-- <link rel="manifest" href="/site.webmanifest"> -->
     <!-- add a header block to the file -->
     {% block header %}{% endblock %}
@@ -93,13 +94,14 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 14px; /* Space between links */
+  gap: 15px; /* Space between links */
 }
 
 .nav-links a {
+  font-size: 15px; 
   text-decoration: none;
   color: #0084ff;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .nav-links a:hover {
