@@ -51,7 +51,7 @@ class SubmitABug(SuccessMessageMixin,LoginRequiredMixin, CreateView):
 
     # use a form for submitting the report
     form_class = BugReportForm
-    success_message = "Bug submitted successfully. Thank you!"
+    success_message = "Bug submitted successfully. Asante sana!"
     template_name = "core/create_a_bug.html"
 
     success_url = reverse_lazy('home')

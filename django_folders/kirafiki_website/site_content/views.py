@@ -217,7 +217,7 @@ class AddALesson(SuccessMessageMixin,LoginRequiredMixin, CreateView):
 
     # use a form for submitting the report
     form_class = LessonUpdateForm
-    success_message = "Lesson added successfully. Thank you!"
+    success_message = "Lesson added successfully. Asante sana!"
     template_name = "site_content/add_a_lesson.html"
 
     def get_success_url(self):
