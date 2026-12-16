@@ -25,7 +25,7 @@ version_num = os.getenv("VERSION_NUM") # replace with your key
 
 # check if the auth_key is stored on the render environment
 if ValueError == None or version_num == "":
-    version_num = os.environ.get("API_KEY")
+    version_num = os.environ.get("VERSION_NUM")
 
 def about_view(request):
     # can add more stuff here later if I want to
