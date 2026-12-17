@@ -20,11 +20,11 @@ from django.views.decorators.csrf import csrf_exempt
 # I WILL HAVE TO CHANGE THIS IF I SWITCH TO PYTHON ANYWHERE
 
 load_dotenv()
-# load deepl api for translation
-version_num = os.getenv("VERSION_NUM") # replace with your key
+
+version_num = os.getenv("VERSION_NUM") 
 
 # check if the auth_key is stored on the render environment
-if ValueError == None or version_num == "":
+if not version_num:
     version_num = os.environ.get("VERSION_NUM")
 
 def about_view(request):
