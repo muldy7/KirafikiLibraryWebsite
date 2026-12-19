@@ -42,6 +42,10 @@
 
     <!-- have to put in "value" if i want the content to be retained -->
     <!-- who knows how we license this stuff we may need more control  -->
+    <label for="content_attribution">Content Attribution <a href=https://www.openwa.org/attribution-builder target="_blank">(How to write attributions)</a>:</label>
+    <input type="text" id="content_attribution" name="content_attribution" value="{{ content_attribution|default:'No original source'}}">
+
+    <!-- link for content -->
     <label for="content_source">Content Source (paste link):</label>
     <input type="text" id="content_source" name="content_source" value="{{ content_source|default:'UserAdded'}}">
     <p></p>

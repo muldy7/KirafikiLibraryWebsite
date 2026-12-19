@@ -62,7 +62,8 @@
     <p>Last modified: {{ last_modified }}</p>
 
     <!-- see if we got a link or just text from the source (target = "_blank" means it will open in new tab)-->
-    <p>Source: {%if "https" in source %} <a href={{source}} target="_blank">Source Link</a> {% else %} {{source}} {% endif %}</p>
+    <p>Attribution: {{attribution}}</p>
+    <p>Link to Source: {% if "https" in source %} <a href={{source}} target="_blank">Click Here</a> {% else %} {{source}} {% endif %}</p>
 </footer>
 
 <!-- java script code for the button --> 

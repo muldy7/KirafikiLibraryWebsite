@@ -153,8 +153,10 @@ def add_content_view(request):
         # ---- STEP 1: user just submitted the raw story text ----
         content_title = request.POST.get("content_title", "")
         content_body = request.POST.get("content_body", "")
+        content_attribution = request.POST.get("content_attribution", "")
         content_source = request.POST.get("content_source", "")
         content_level = request.POST.get("content_level", "")
+
 
         # going to count the character count of the fields
         letter_count = letter_counter(content_body)
@@ -182,6 +184,7 @@ def add_content_view(request):
             return render(request, "dictionary/add_content_text.html", { # refresh the view to enter the text again
                 "content_title": content_title, 
                 "content_body": content_body,
+                "content_attribution": content_attribution,
                 "content_source": content_source,
                 "content_level": content_level,
                 })
@@ -198,6 +201,7 @@ def add_content_view(request):
                 #"formset": formset, # don't need formset on this step
                 "content_title": content_title, 
                 "content_body": content_body,
+                "content_attribution": content_attribution,
                 "content_source": content_source,
                 "content_level": content_level,
                 })
@@ -239,6 +243,7 @@ def add_content_view(request):
                 "ordered_forms": ordered_forms,
                 "content_title": content_title, # like using content for now since maybe I'll have articles and other stuff in the future but people can help me with that 
                 "content_body": content_body,
+                "content_attribution": content_attribution,
                 "content_source": content_source,
                 "content_level": content_level,
             })
@@ -248,6 +253,7 @@ def add_content_view(request):
         # ---- STEP 2: user reviewed/edited the word table and hit final Save ----
         content_title = request.POST.get("content_title", "")
         content_body = request.POST.get("content_body", "")
+        content_attribution = request.POST.get("content_attribution", "")
         content_source = request.POST.get("content_source", "")
         content_level = request.POST.get("content_level", "")
 
@@ -338,6 +344,7 @@ def add_content_view(request):
                 content=content_body,
                 author=request.user,
                 level=content_level,
+                attribution = content_attribution,
                 source=content_source,
                 pub_date=timezone.now(),
                 last_modified = timezone.now()
@@ -373,6 +380,7 @@ def add_content_view(request):
                 "ordered_forms": ordered_forms,
                 "content_title": content_title,
                 "content_body": content_body,
+                "content_attribution": content_attribution,
                 "content_source": content_source,
                 "content_level": content_level,
             })
@@ -383,6 +391,7 @@ def add_content_view(request):
         return render(request, "dictionary/add_content_text.html", {
             "content_title": request.POST.get("content_title", ""),
             "content_body": request.POST.get("content_body", ""),
+            "content_attribution": request.POST.get("content_attribution", "No original source"),
             "content_source": request.POST.get("content_source", "UserAdded"),
             "content_level": request.POST.get("content_level", ""),
         })

@@ -117,6 +117,7 @@ def reader_view(request,slug): # <---- can give the view the slug and then it ca
         "author": content.author,
         "pub_date": content.pub_date,
         "title": content.title,
+        "attribution": content.attribution, 
         "source": content.source,
         "slug": content.slug,
         "lesson": lesson,

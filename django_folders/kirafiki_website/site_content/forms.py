@@ -16,7 +16,7 @@ class ContentUpdateForm(forms.ModelForm):
 
     class Meta:
         model = Content
-        fields = ["title", "content","level", "source"]
+        fields = ["title", "content","level", "attribution","source"]
 
     def clean(self):
         # get the cleaned data for each time the form is saved

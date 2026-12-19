@@ -31,7 +31,8 @@ class Content(models.Model):
     )
 
     # copyright/data fields
-    source = models.CharField(max_length=500,default="No source found", help_text="Where is this content from? (URL, etc.)") # for setting where the article may be sourced from through a link
+    attribution = models.CharField(max_length=500,default="No original source", help_text="Please write the proper attribution if this is not an original work")
+    source = models.CharField(max_length=500,default="No link found", help_text="Where is this content from? (URL, etc.)") # for setting where the article may be sourced from through a link
 
     # set choice for status
     class Status(models.TextChoices): # set the different status the story can be (DRAFT OR PUBLISHED)
