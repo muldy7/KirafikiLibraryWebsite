@@ -1,5 +1,5 @@
 # The Kirafiki Library 
-This code is for creating a free crowd-sourced website for leanring the Swahili language. The website is built using the python-based Django framework. 
+This code is for creating a free crowd-sourced website for learning the Swahili language. The website is built using the python-based Django framework. 
 
 ## GitHub Libraries Used 
 1. [kamusi](https://github.com/Kalebu/kamusi) - To source words to be used on the website
