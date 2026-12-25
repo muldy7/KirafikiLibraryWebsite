@@ -9,6 +9,7 @@
     <input type="hidden" name="stage" value="save_content">
     <input type="hidden" name="content_title" value="{{ content_title }}">
     <input type="hidden" name="content_body" value="{{ content_body }}">
+    <input type="hidden" name="content_attribution" value="{{ content_attribution }}">
     <input type="hidden" name="content_source" value="{{ content_source }}">
     <input type="hidden" name="content_level" value="{{ content_level }}">
 
@@ -138,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function redirectWithHiddenData(targetWord) {
     const title = document.querySelector('input[name="content_title"]').value;
     const body = document.querySelector('input[name="content_body"]').value;
+    const attribution = document.querySelector('input[name="content_attribution"]').value;
     const source = document.querySelector('input[name="content_source"]').value;
     const level = document.querySelector('input[name="content_level"]').value;
     const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
@@ -160,6 +162,7 @@ function redirectWithHiddenData(targetWord) {
     mapForm.appendChild(createHiddenInput("csrfmiddlewaretoken", csrfToken));
     mapForm.appendChild(createHiddenInput("content_title", title));
     mapForm.appendChild(createHiddenInput("content_body", body));
+    mapForm.appendChild(createHiddenInput("content_attribution", attribution));
     mapForm.appendChild(createHiddenInput("content_source", source));
     mapForm.appendChild(createHiddenInput("content_level", level));
 
