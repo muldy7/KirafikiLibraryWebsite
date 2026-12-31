@@ -137,6 +137,7 @@ toggleButtons.forEach(function(button) {
             
             // open the side panel
             sidebar.style.width = "400px";
+            sidebar.style.paddingLeft = "1.25 rem";
 
             // hide the vocab button
             vocabBtn.style.display = "none";
@@ -175,6 +176,7 @@ toggleButtons.forEach(function(button) {
 
                 // open the side panel
                 sidebar.style.width = "400px";
+                sidebar.style.paddingLeft = "1.25 rem";
                 // only do this if there's not an error
                 if (mainContent) {
                     mainContent.style.marginRight = "400px"; 
@@ -186,6 +188,7 @@ toggleButtons.forEach(function(button) {
                 sidebarWord.textContent = clickedWord;
                 sidebarEnglish.textContent = "Word not found in dictionary";
                 sidebar.style.width = "400px";
+                sidebar.style.paddingLeft = "1.25rem";
 
                 // hide the vocab button
                 vocabBtn.style.display = "none";
@@ -197,6 +200,7 @@ toggleButtons.forEach(function(button) {
 // Close sidebar using the 'X' button
 closeBtn.addEventListener("click", function() {
     sidebar.style.width = "0";
+    sidebar.style.paddingLeft = "0"; // have to get rid of the padding as well when we close the sidebar
     mainContent.style.marginRight = "0";
 });
 
@@ -216,7 +220,7 @@ closeBtn.addEventListener("click", function() {
     background-color: #111;
     overflow-x: hidden;
     transition: 0.3s; /* Smooth opening animation */
-    padding-top: 60px;
+    padding-top: 50px;
 }
 
 /* Sidebar links */
@@ -237,9 +241,9 @@ closeBtn.addEventListener("click", function() {
 .sidebar .close-btn {
     position: absolute;
     top: 0;
-    right: 25px;
+    right: 30px;
     font-size: 36px;
-    margin-left: 50px;
+    margin-left: 55px;
 }
 
 .sidebar-header-row {
@@ -324,14 +328,21 @@ footer p {
 
 /* changing how the side bar opens on mobile */
 /* this just changes what is already written previously */
+/* the sidebar is controlled by changing the width which may cause some problems on differnt sized screens */
+/* i will have to see what it is like with sarah's ipad */
 @media (max-width: 768px) {
-    .sidebar {
-        height: 45%;
-        bottom: 0;
-        top: 250px;
-        padding-top: 15px; /* changes how close the text is to the top of the sidebar */
-    }
+  .sidebar {
+    position: fixed;
+    right: 0;          /* Makes it span full width; remove if you have a set width */
+    bottom: 0;         /* Anchors flush to the bottom of the screen */
+    top: auto;         /* Overrides any desktop 'top' value so bottom: 0 works */
+    height: 45dvh;     /* 45% of dynamic viewport height (works reliably on mobile browsers) */
+    padding-top: 10px;
+    /* padding-left: 1.25rem; Offsets text from the left edge of the screen  done from sidebar open function*/ 
+    box-sizing: border-box; /* Keeps padding inside the 45dvh height */
+  }
 }
+
 </style>
 
 {% endblock %}
